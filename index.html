@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clownfish UI Directions</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      color: white;
+      background: #05070a;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.24)),
+        url("https://images.pexels.com/photos/13555934/pexels-photo-13555934.jpeg?auto=compress&cs=tinysrgb&w=2400");
+      background-size: cover;
+      background-position: center 46%;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .board {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(230px, 1fr));
+      gap: 54px 42px;
+      padding: 46px;
+      align-items: center;
+    }
+
+    .option {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 11px;
+      isolation: isolate;
+    }
+
+    .bubble {
+      width: fit-content;
+      max-width: 88%;
+      padding: 7px 10px;
+      border-radius: 15px;
+      font-size: 10.5px;
+      line-height: 1.28;
+      letter-spacing: 0;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    .agent {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+    }
+
+    .user {
+      margin-left: auto;
+      background: rgba(255, 135, 36, 0.86);
+      color: #1d0a02;
+      text-shadow: none;
+      box-shadow: 0 16px 36px rgba(255, 116, 20, 0.18);
+    }
+
+    .input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 8px 6px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.70);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .send {
+      margin-left: auto;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #ff8a2a;
+      color: #180801;
+      text-shadow: none;
+      font-weight: 800;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 50%;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.38));
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .right {
+      justify-content: flex-end;
+    }
+
+    .thin .bubble {
+      background: none;
+      border: 0;
+      padding: 3px 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: none;
+    }
+
+    .thin .user {
+      color: #ffd2aa;
+    }
+
+    .thin .input {
+      background: none;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .outline .bubble {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: none;
+    }
+
+    .outline .user {
+      border-color: rgba(255, 138, 42, 0.72);
+      color: #ffd6b8;
+    }
+
+    .cream .bubble {
+      background: rgba(255, 244, 220, 0.90);
+      color: #18120b;
+      text-shadow: none;
+      border: 0;
+    }
+
+    .cream .user {
+      background: #ff8a2a;
+      color: #1f0b02;
+    }
+
+    .cream .input {
+      background: rgba(255, 244, 220, 0.86);
+      color: rgba(24, 18, 11, 0.68);
+      text-shadow: none;
+      border: 0;
+    }
+
+    .black .bubble {
+      background: rgba(0, 0, 0, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .black .user {
+      background: rgba(255, 138, 42, 0.92);
+      border: 0;
+    }
+
+    .black .input {
+      background: rgba(0, 0, 0, 0.56);
+    }
+
+    .glassless .bubble {
+      background: rgba(255, 255, 255, 0.18);
+      border: 0;
+      box-shadow: none;
+    }
+
+    .glassless .user {
+      background: rgba(255, 138, 42, 0.78);
+    }
+
+    .pill-stack {
+      align-items: center;
+    }
+
+    .pill-stack .bubble {
+      border-radius: 999px;
+      max-width: 96%;
+    }
+
+    .dockline {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dockline .input {
+      width: 86%;
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+    }
+
+    .side-tabs {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .tab {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.46);
+    }
+
+    .tab:first-child {
+      background: #ff8a2a;
+      color: #180801;
+      text-shadow: none;
+    }
+
+    .chat-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .switcher {
+      justify-content: center;
+    }
+
+    .thread {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.86);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 10.5px;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .thread i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff8a2a;
+      box-shadow: 0 0 18px rgba(255, 138, 42, 0.7);
+    }
+
+    .settings {
+      justify-content: center;
+    }
+
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .toggle {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      padding: 2px;
+      background: #ff8a2a;
+    }
+
+    .toggle::after {
+      content: "";
+      display: block;
+      width: 16px;
+      height: 16px;
+      margin-left: 14px;
+      border-radius: 50%;
+      background: #fff7e8;
+    }
+
+    .slider {
+      width: 82px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+
+    .slider::after {
+      content: "";
+      display: block;
+      width: 58%;
+      height: 100%;
+      border-radius: inherit;
+      background: #ff8a2a;
+    }
+
+    .command {
+      justify-content: center;
+    }
+
+    .command .input {
+      height: 54px;
+      font-size: 14px;
+      padding-inline: 18px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #14171b;
+      text-shadow: none;
+      border: 0;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.36);
+    }
+
+    .command .send {
+      width: 30px;
+      height: 30px;
+    }
+
+    .terminal {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    }
+
+    .terminal .bubble {
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.48);
+      border-color: rgba(146, 255, 190, 0.22);
+      color: #9cf2c5;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-list span {
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .mini-list span:first-child {
+      background: #ff8a2a;
+    }
+
+    .cards .bubble {
+      border-radius: 8px 18px 18px 18px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .cards .user {
+      border-radius: 18px 8px 18px 18px;
+      background: #ff8a2a;
+    }
+
+    .caption {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.68);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.48);
+    }
+
+    .wave .bubble {
+      transform: rotate(-1deg);
+    }
+
+    .wave .user {
+      transform: rotate(1deg);
+    }
+
+    .halo .bubble {
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.13), 0 18px 44px rgba(0, 0, 0, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .halo .user {
+      box-shadow: 0 0 32px rgba(255, 138, 42, 0.32), 0 18px 44px rgba(0, 0, 0, 0.18);
+      background: rgba(255, 138, 42, 0.82);
+    }
+
+    .hover-companion {
+      justify-content: center;
+      align-items: center;
+      min-height: 310px;
+    }
+
+    .fish-stage {
+      position: relative;
+      width: 250px;
+      height: 206px;
+    }
+
+    .fish-stage .avatar {
+      position: absolute;
+      left: 52px;
+      top: 116px;
+      width: 74px;
+      height: 74px;
+      transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 280ms ease;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.34));
+    }
+
+    .hover-companion:hover .avatar {
+      transform: scale(1.08) rotate(-2deg);
+      filter: drop-shadow(0 22px 36px rgba(255, 138, 42, 0.20));
+    }
+
+    .task-bubble {
+      position: absolute;
+      min-width: 104px;
+      padding: 8px 13px 10px;
+      border-radius: 20px;
+      background: rgba(24, 26, 34, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transform: translateY(12px) scale(0.82);
+      transition: opacity 220ms ease, transform 420ms cubic-bezier(0.16, 1.15, 0.32, 1);
+      pointer-events: none;
+    }
+
+    .hover-companion:hover .task-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .task-bubble small {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .task-bubble strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.12;
+      font-weight: 760;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: nowrap;
+    }
+
+    .task-a {
+      left: 16px;
+      top: 18px;
+      transition-delay: 20ms;
+    }
+
+    .task-b {
+      right: 4px;
+      top: 50px;
+      min-width: 112px;
+      transition-delay: 92ms;
+    }
+
+    .task-c {
+      left: 134px;
+      top: 112px;
+      min-width: 138px;
+      transition-delay: 150ms;
+    }
+
+    .node-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(24, 26, 34, 0.78);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.20);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 180ms ease, transform 360ms cubic-bezier(0.16, 1.15, 0.32, 1);
+      pointer-events: none;
+    }
+
+    .hover-companion:hover .node-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .dot-a {
+      left: 88px;
+      top: 78px;
+      width: 26px;
+      height: 26px;
+      transition-delay: 40ms;
+    }
+
+    .dot-b {
+      left: 83px;
+      top: 111px;
+      transition-delay: 80ms;
+    }
+
+    .dot-c {
+      left: 132px;
+      top: 133px;
+      transition-delay: 120ms;
+    }
+
+    .dot-d {
+      left: 164px;
+      top: 122px;
+      width: 13px;
+      height: 13px;
+      transition-delay: 160ms;
+    }
+
+    @media (max-width: 1420px) {
+      .board {
+        grid-template-columns: repeat(3, minmax(230px, 1fr));
+      }
+    }
+
+    @media (max-width: 840px) {
+      .board {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <section class="option thin">
+      <div class="bubble agent">what are we doing?</div>
+      <div class="bubble user">stay invisible</div>
+      <div class="bubble agent">only text on glass.</div>
+      <div class="input">ask quietly <span class="send">↵</span></div>
+    </section>
+
+    <section class="option outline">
+      <div class="bubble agent">no fill, just edges.</div>
+      <div class="bubble user">cleaner</div>
+      <div class="bubble agent">still readable on dark areas.</div>
+      <div class="input">message <span class="send">↑</span></div>
+    </section>
+
+    <section class="option cream">
+      <div class="bubble agent">warm mac note feel.</div>
+      <div class="bubble user">less sci-fi</div>
+      <div class="bubble agent">soft, readable, premium.</div>
+      <div class="input">reply <span class="send">→</span></div>
+    </section>
+
+    <section class="option black">
+      <div class="row"><img class="avatar" src="Resources/logo-square.png" alt=""><div class="bubble agent">compact dark mode.</div></div>
+      <div class="bubble user">more native</div>
+      <div class="bubble agent">menu-bar utility energy.</div>
+      <div class="input">message <span class="send">↵</span></div>
+    </section>
+
+    <section class="option glassless pill-stack">
+      <div class="bubble agent">bubble stack companion.</div>
+      <div class="bubble user">no box</div>
+      <div class="bubble agent">each bubble floats alone.</div>
+      <div class="input">ask <span class="send">↑</span></div>
+    </section>
+
+    <section class="option dockline">
+      <div class="bubble agent">bottom dock input.</div>
+      <div class="bubble user">like a command dock</div>
+      <div class="input">type anywhere <span class="send">↵</span></div>
+    </section>
+
+    <section class="option side-tabs">
+      <div class="tabs"><div class="tab">✦</div><div class="tab">☰</div><div class="tab">⚙</div></div>
+      <div class="chat-col">
+        <div class="bubble agent">tiny icon rail.</div>
+        <div class="bubble user">chat switcher?</div>
+        <div class="bubble agent">one tap away.</div>
+        <div class="input">message <span class="send">→</span></div>
+      </div>
+    </section>
+
+    <section class="option switcher">
+      <div class="thread"><i></i><span>current screen</span></div>
+      <div class="thread"><i></i><span>design critique</span></div>
+      <div class="thread"><i></i><span>settings draft</span></div>
+      <div class="input">search chats <span class="send">⌕</span></div>
+    </section>
+
+    <section class="option settings">
+      <div class="setting"><span>transparent chat</span><span class="toggle"></span></div>
+      <div class="setting"><span>hover grow</span><span class="toggle"></span></div>
+      <div class="setting"><span>float motion</span><span class="slider"></span></div>
+      <div class="setting"><span>menu icon</span><span>orange</span></div>
+    </section>
+
+    <section class="option command">
+      <div class="input">what should I do next? <span class="send">↵</span></div>
+      <div class="bubble agent">answer appears as bubbles after command.</div>
+      <div class="bubble user">spotlight vibe</div>
+    </section>
+
+    <section class="option terminal">
+      <div class="bubble agent">agent: watching current screen</div>
+      <div class="bubble agent">mode: quiet companion</div>
+      <div class="bubble user">> summarize this</div>
+      <div class="input">command_ <span class="send">↵</span></div>
+    </section>
+
+    <section class="option split">
+      <div class="mini-list"><span></span><span></span><span></span><span></span></div>
+      <div class="chat-col">
+        <div class="bubble agent">chats as small pills.</div>
+        <div class="bubble user">no sidebar box</div>
+        <div class="bubble agent">just floating thread chips.</div>
+      </div>
+    </section>
+
+    <section class="option cards">
+      <div class="bubble agent">squared bubbles.</div>
+      <div class="bubble user">more tool-like</div>
+      <div class="bubble agent">better for dense output.</div>
+      <div class="input">ask <span class="send">↵</span></div>
+    </section>
+
+    <section class="option wave">
+      <div class="bubble agent">organic floating layout.</div>
+      <div class="bubble user">feels alive</div>
+      <div class="bubble agent">tiny rotations, no container.</div>
+      <div class="input">message <span class="send">↑</span></div>
+    </section>
+
+    <section class="option hover-companion">
+      <div class="fish-stage">
+        <img class="avatar" src="Resources/logo-square.png" alt="">
+        <span class="node-dot dot-a"></span>
+        <span class="node-dot dot-b"></span>
+        <span class="node-dot dot-c"></span>
+        <span class="node-dot dot-d"></span>
+        <div class="task-bubble task-a"><small>FOR YOU</small><strong>Pick next task</strong></div>
+        <div class="task-bubble task-b"><small>FOR YOU</small><strong>Study plan</strong></div>
+        <div class="task-bubble task-c"><small>FOR YOU</small><strong>Catch up</strong></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

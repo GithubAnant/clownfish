@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:clownfish}",
+            "name": "Debug Clownfish",
+            "target": "Clownfish",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Clownfish"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:clownfish}",
+            "name": "Release Clownfish",
+            "target": "Clownfish",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Clownfish"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+.build/
+dist/
+.DS_Store
+.env
+.claude/scheduled_tasks.lock
+.claude/scheduled_tasks.json
